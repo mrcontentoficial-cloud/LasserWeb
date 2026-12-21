@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Códigos de falla de variadores de frecuencia (VFD): qué significan y causas | Clínica Electrónica Lásser</title>
+<meta name="description" content="Guía práctica de los códigos de falla más comunes en variadores de frecuencia (VFD): OC sobrecorriente, OV/UV, OH sobretemperatura, OL, GF falla a tierra. Qué significan, su causa a nivel componente y cuándo reparar. Siemens, Allen-Bradley, Danfoss, ABB.">
+<meta name="keywords" content="códigos de falla variador de frecuencia, falla VFD, OC sobrecorriente, OV sobretensión, F0001 Siemens, F005 PowerFlex, alarma Danfoss VLT, reparación variadores Irapuato">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://electronicalasser.netlify.app/guias/codigos-falla-variadores-vfd.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Códigos de falla de variadores de frecuencia (VFD): qué significan y causas">
+<meta property="og:description" content="Los códigos de falla más comunes en variadores (OC, OV, UV, OH, OL, GF): significado, causa a nivel componente y cuándo reparar.">
+<meta property="og:url" content="https://electronicalasser.netlify.app/guias/codigos-falla-variadores-vfd.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../guia-style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"TechArticle",
+  "headline":"Códigos de falla de variadores de frecuencia (VFD): qué significan y sus causas",
+  "description":"Guía de los códigos de falla más comunes en variadores de frecuencia (VFD): significado, causa a nivel componente y cuándo reparar.",
+  "inLanguage":"es-MX",
+  "author":{"@type":"Organization","name":"Clínica Electrónica Lásser"},
+  "publisher":{"@type":"Organization","name":"Clínica Electrónica Lásser"},
+  "mainEntityOfPage":"https://electronicalasser.netlify.app/guias/codigos-falla-variadores-vfd.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Inicio","item":"https://electronicalasser.netlify.app/"},
+    {"@type":"ListItem","position":2,"name":"Guías","item":"https://electronicalasser.netlify.app/#recursos"},
+    {"@type":"ListItem","position":3,"name":"Códigos de falla de variadores VFD"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="g-nav">
+  <div class="wrap">
+    <a class="g-logo" href="../index.html" aria-label="Clínica Electrónica Lásser"><img src="../logo-lasser.png" alt="Clínica Electrónica Lásser"></a>
+    <a class="g-cta" href="../index.html#contacto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Solicita tu diagnóstico
+    </a>
+  </div>
+</nav>
+
+<header class="g-hero">
+  <div class="wrap">
+    <nav class="g-crumb"><a href="../index.html">Inicio</a> › <a href="../index.html#recursos">Guías</a> › Códigos de falla de variadores</nav>
+    <span class="g-kicker">// Guía técnica</span>
+    <h1>Códigos de falla de variadores de frecuencia (VFD): qué significan y por qué aparecen</h1>
+    <p class="g-sub">Entender el código es el primer paso para saber si tu variador se arregla a nivel componente o hay que cambiarlo. Aquí están los más comunes, su causa real y qué revisar.</p>
+    <div class="g-meta"><span>Reparación a nivel componente</span><span>·</span><span>Irapuato y el Bajío</span></div>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <p class="g-lead">Un variador de frecuencia (VFD / drive) no "se descompone" al azar: casi siempre te avisa con un <strong>código de falla</strong>. El problema es que cada marca lo nombra distinto (F0001, OC, A13, 2310…), y el manual rara vez te dice la <strong>causa física</strong>. En esta guía traducimos los códigos más comunes a lo que de verdad está pasando dentro del equipo.</p>
+
+    <h2>Las 6 familias de falla más comunes</h2>
+    <p>Aunque los nombres cambian entre Siemens, Allen-Bradley, Danfoss, ABB o Yaskawa, casi todas las fallas de un variador caen en estas familias:</p>
+
+    <table class="g-table">
+      <thead><tr><th>Familia</th><th>Qué significa</th><th>Causa típica a nivel componente</th></tr></thead>
+      <tbody>
+        <tr><td><code>OC</code> · Sobrecorriente</td><td>El drive detectó más corriente de la permitida en la salida.</td><td>Etapa IGBT en corto, gate driver dañado, aceleración muy rápida, corto en el motor o cable.</td></tr>
+        <tr><td><code>OV</code> · Sobretensión</td><td>El bus de CD subió por encima del límite.</td><td>Frenado muy brusco sin resistencia, capacitores de bus degradados, tensión de línea alta, circuito de frenado.</td></tr>
+        <tr><td><code>UV</code> · Subtensión</td><td>El bus de CD cayó por debajo del mínimo.</td><td>Caída de línea, capacitores de bus gastados, circuito de precarga (relé/contactor y resistencias) dañado.</td></tr>
+        <tr><td><code>OH / OT</code> · Sobretemperatura</td><td>El disipador o el módulo de potencia se calentó de más.</td><td>Ventilador fallando, disipador saturado de polvo, termistor (NTC) descalibrado o abierto.</td></tr>
+        <tr><td><code>OL</code> · Sobrecarga</td><td>El motor o el drive trabajaron por encima de su capacidad por mucho tiempo.</td><td>Carga mecánica atascada, parámetros mal ajustados, sensor de corriente defectuoso.</td></tr>
+        <tr><td><code>GF / SC</code> · Falla a tierra / corto</td><td>Fuga a tierra o corto en la salida.</td><td>Aislamiento del motor dañado, IGBT en corto, cableado de salida, módulo de potencia.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="g-callout"><b>Ojo:</b> un código de <code>OC</code> u <code>OV</code> que regresa apenas enciendes casi siempre es una <strong>falla de hardware interna</strong> (potencia o driver), no un problema de parámetros. Ahí es donde la reparación a nivel componente recupera el equipo sin cambiarlo.</div>
+
+    <h2>Equivalencias por marca (referencia rápida)</h2>
+    <p>Los códigos cambian, pero el síntoma es el mismo. Algunos ejemplos reales:</p>
+    <table class="g-table">
+      <thead><tr><th>Marca</th><th>Sobrecorriente</th><th>Sobretensión</th><th>Sobretemperatura</th></tr></thead>
+      <tbody>
+        <tr><td>Siemens (Micromaster/Sinamics)</td><td><code>F0001</code></td><td><code>F0002</code></td><td><code>F0004</code></td></tr>
+        <tr><td>Allen-Bradley PowerFlex</td><td><code>F012</code> / <code>F013</code></td><td><code>F005</code></td><td><code>F008</code></td></tr>
+        <tr><td>Danfoss VLT</td><td>Alarma <code>13</code></td><td>Alarma <code>7</code></td><td>Alarma <code>29</code></td></tr>
+        <tr><td>ABB ACS</td><td><code>2310</code></td><td><code>3210</code></td><td><code>4210</code></td></tr>
+      </tbody>
+    </table>
+    <p>Si tu código no está aquí, no te preocupes: <strong>trabajamos a nivel componente, no por número de parte</strong>. Nos dices el síntoma y la marca, y lo diagnosticamos.</p>
+
+    <h2>¿Cuándo es reparable (y cuándo no vale la pena)?</h2>
+    <p>La gran mayoría de estas fallas <strong>sí se reparan</strong>, incluso en equipo descontinuado:</p>
+    <ul>
+      <li><strong>Reparable casi siempre:</strong> OC/SC por IGBT o gate driver, OV/UV por capacitores de bus o precarga, OH por ventilador o termistor, fallas de tarjeta de control, comunicación o fuente interna.</li>
+      <li><strong>Hay que evaluar:</strong> daño extendido por una explosión de potencia que afectó varias etapas, o carcasa/disipador dañado físicamente.</li>
+    </ul>
+    <p>En Clínica Electrónica Lásser hacemos el <strong>diagnóstico, te entregamos un informe de la falla y una cotización clara</strong>, y probamos el equipo <strong>bajo carga</strong> antes de devolverlo, con garantía por escrito.</p>
+
+    <div class="g-ctabox">
+      <h3>¿Tu variador marca falla?</h3>
+      <p>Mándanos la marca, el modelo y el código. Te decimos qué tiene y cuánto cuesta repararlo.</p>
+      <div class="g-btns">
+        <a class="g-btn g-btn-wa" href="https://wa.me/524621128494?text=Hola%2C%20mi%20variador%20marca%20falla.%20Marca%3A%20%2C%20modelo%3A%20%2C%20c%C3%B3digo%3A%20" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z"/></svg>
+          Diagnóstico por WhatsApp
+        </a>
+        <a class="g-btn g-btn-light" href="../index.html#contacto">Llenar formulario</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="g-more">
+  <div class="wrap">
+    <h2>Más guías técnicas</h2>
+    <div class="g-more-grid">
+      <a class="g-more-card" href="senales-equipo-por-fallar.html"><b>7 señales de que tu drive o servo está por fallar</b><span>Detecta el problema antes del paro de línea.</span></a>
+      <a class="g-more-card" href="reparar-o-comprar-electronica-industrial.html"><b>¿Reparar o comprar? Guía para mantenimiento</b><span>Cuándo conviene reparar y cuándo no.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="g-foot">
+  <div class="wrap">
+    <div class="g-foot-name">Clínica Electrónica Lásser</div>
+    <p>Reparación de electrónica industrial a nivel componente · Irapuato y el Bajío · <a href="tel:+524621128494">462 112 8494</a></p>
+    <p style="margin-top:8px"><a href="../index.html">← Volver al inicio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
